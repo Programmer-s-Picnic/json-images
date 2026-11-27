@@ -3120,10 +3120,18 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
       return;
     }
     final env = Platform.environment;
+    // Windows environment key casing is not guaranteed (e.g. ProgramFiles(x86)).
+    String? envValue(String name) {
+      for (final entry in env.entries) {
+        if (entry.key.toUpperCase() == name) return entry.value;
+      }
+      return null;
+    }
+
     final paths = <String>{
       for (final variable in const ['PROGRAMFILES(X86)', 'PROGRAMFILES', 'LOCALAPPDATA'])
-        if ((env[variable] ?? '').isNotEmpty)
-          '${env[variable]}\\Microsoft\\Edge\\Application\\msedge.exe',
+        if ((envValue(variable) ?? '').isNotEmpty)
+          '${envValue(variable)}\\Microsoft\\Edge\\Application\\msedge.exe',
     };
     for (final path in paths) {
       if (!await File(path).exists()) continue;
