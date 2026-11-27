@@ -458,7 +458,8 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
         type: 'lwc-open-new-tab',
         url: u.href,
         reason: reason || 'link',
-        label: label || ''
+        label: label || '',
+        sourceUrl: location.href
       }));
     } catch(e) {}
   }
@@ -2394,6 +2395,10 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
       if (type == 'lwc-open-new-tab') {
         final url = decoded['url']?.toString() ?? '';
         if (!_isInternalTabUrl(url)) return;
+        if (_isGoogleAuthUrl(url)) {
+          _showGoogleSignInHelp(sourceUrl: decoded['sourceUrl']?.toString());
+          return;
+        }
         _newTab(url);
         if (mounted) setState(() => _status = 'Opened link in a new app tab');
         return;
@@ -3085,6 +3090,10 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
 
   Future<void> _load(String value) async {
     final url = _normaliseUrl(value);
+    if (_isGoogleAuthUrl(url)) {
+      _showGoogleSignInHelp();
+      return;
+    }
     _tab?.url = url;
     _addressController.text = url == 'about:blank' ? '' : url;
     setState(() => _status = 'Opening $url');
@@ -3804,6 +3813,10 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
   }
 
   Future<void> _launchExternalUri(Uri uri) async {
+    if (_isGoogleAuthUrl(uri.toString())) {
+      await _openInEdgeForSignIn(uri.toString());
+      return;
+    }
     try {
       final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!ok && mounted) {
