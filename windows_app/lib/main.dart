@@ -130,6 +130,7 @@ class BrowserTab {
   String url;
   bool privacyBlur;
   bool ready = false;
+  bool googleAuthHelpShown = false;
 }
 
 class _ToolbarAction {
@@ -381,6 +382,7 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
     'youtube',
     'whatsapp',
     'google',
+    'google-signin',
     'g-account',
     'gmail',
     'add-bookmark',
@@ -1225,7 +1227,8 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
     if (_incognitoProcess) {
       _suppressSessionPersistence = true;
       _toolbarOrder = const <String>[
-        'voice-type', 'home', 'learn', 'inside-kashi', 'google', 'incognito',
+        'voice-type', 'home', 'learn', 'inside-kashi', 'google',
+        'google-signin', 'incognito',
         'download', 'open-file', 'downloads', 'screenshot', 'privacy',
       ];
       try {
@@ -1308,6 +1311,7 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
           : <String>[];
       final completeOrder = <String>[
         if (!savedOrder.contains('voice-type')) 'voice-type',
+        if (!savedOrder.contains('google-signin')) 'google-signin',
         ...savedOrder,
         ..._defaultToolbarOrder.where((id) => !savedOrder.contains(id)),
         ..._customToolbarLinks
@@ -2242,7 +2246,23 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
 
       controller.url.listen((value) {
         if (value.isEmpty) return;
+        final previousUrl = tab.url;
         tab.url = value;
+        // Google explicitly blocks authentication in embedded WebView2.
+        // Offer to restart sign-in in a supported full browser instead.
+        if (_isGoogleAuthUrl(value) && !tab.googleAuthHelpShown) {
+          tab.googleAuthHelpShown = true;
+          final sourceUri = Uri.tryParse(previousUrl);
+          final source = sourceUri != null &&
+                  (sourceUri.scheme == 'https' || sourceUri.scheme == 'http') &&
+                  !_isGoogleAuthUrl(previousUrl)
+              ? previousUrl : null;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _tabs.contains(tab)) {
+              _showGoogleSignInHelp(sourceUrl: source);
+            }
+          });
+        }
         _addHistory(value, tab.title);
         _scheduleSessionSave();
         if (mounted && _tab == tab) {
@@ -3073,40 +3093,102 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
     await _controller?.loadUrl(url);
   }
 
-  Future<void> _openGoogleSignInInside() async {
-    await _newTab(googleSignInUrl);
-    if (mounted) {
-      setState(() => _status = 'Google Sign-In opened in a new app tab.');
+  static bool _isGoogleAuthUrl(String value) {
+    final uri = Uri.tryParse(value);
+    if (uri == null) return false;
+    return (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.toLowerCase() == 'accounts.google.com';
+  }
+
+  // Never launch auth in the embedded WebView2 or through the Windows default
+  // handler: the user may have set Champak's Browser itself as default.
+  // Start the supported, full Microsoft Edge executable directly.
+  Future<void> _openInEdgeForSignIn(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null || !uri.hasAuthority ||
+        (uri.scheme != 'https' && uri.scheme != 'http')) {
+      if (mounted) setState(() => _status = 'Cannot open an invalid web address');
+      return;
+    }
+    final env = Platform.environment;
+    final paths = <String>{
+      for (final variable in const ['PROGRAMFILES(X86)', 'PROGRAMFILES', 'LOCALAPPDATA'])
+        if ((env[variable] ?? '').isNotEmpty)
+          '${env[variable]}\\Microsoft\\Edge\\Application\\msedge.exe',
+    };
+    for (final path in paths) {
+      if (!await File(path).exists()) continue;
+      try {
+        await Process.start(path, [url],
+            mode: ProcessStartMode.detached, runInShell: false);
+        if (mounted) setState(() => _status =
+            'Opened Microsoft Edge for Google sign-in. '
+            'Edge login does not carry over to embedded browser tabs.');
+        return;
+      } catch (_) {}
+    }
+    try {
+      await Process.start('msedge.exe', [url],
+          mode: ProcessStartMode.detached, runInShell: false);
+      if (mounted) setState(() => _status = 'Opened Google sign-in in Microsoft Edge');
+    } catch (_) {
+      await Clipboard.setData(ClipboardData(text: url));
+      if (mounted) {
+        setState(() => _status =
+            'Microsoft Edge was not found. Link copied; paste it into a supported browser.');
+      }
     }
   }
 
-  Future<void> _openGoogleAccountInside() async {
-    await _newTab(googleMyAccountUrl);
-    if (mounted) setState(() => _status = 'Google Account opened in a new app tab');
-  }
+  Future<void> _openGoogleSignInInEdge() =>
+      _openInEdgeForSignIn(googleSignInUrl);
 
-  Future<void> _openGmailInside() async {
-    await _newTab(googleMailUrl);
-    if (mounted) setState(() => _status = 'Gmail opened in a new app tab');
-  }
+  Future<void> _openGoogleAccountInEdge() =>
+      _openInEdgeForSignIn(googleMyAccountUrl);
 
-  void _showGoogleSignInHelp() {
+  Future<void> _openGmailInEdge() =>
+      _openInEdgeForSignIn(googleMailUrl);
+
+  void _showGoogleSignInHelp({String? sourceUrl}) {
+    if (!mounted) return;
+    // Restart at the originating website, rather than transferring an OAuth
+    // redirect whose state/cookies belong to the embedded browser.
+    final source = Uri.tryParse(sourceUrl ?? '');
+    final restartUrl = source != null &&
+            source.hasAuthority &&
+            (source.scheme == 'https' || source.scheme == 'http')
+        ? source.origin : googleSignInUrl;
     showDialog<void>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Google sign-in support'),
+      builder: (dialogContext) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.verified_user, color: Color(0xff075985)),
+            SizedBox(width: 12),
+            Expanded(child: Text('Google sign-in needs Microsoft Edge')),
+          ],
+        ),
         content: const Text(
-          'Use G Inside. It opens Google sign-in in a new internal browser tab with WebView2 session storage and a Windows desktop user-agent.\\n\\n'
-          'No website button opens Chrome, Bing, Edge, or another default browser.',
+          'Google blocks sign-in inside embedded WebView2 browsers. '
+          'This is a Google security restriction; changing the user-agent '
+          'or trying another internal tab will not fix it.\\n\\n'
+          'Open the website in Microsoft Edge and sign in there instead. '
+          'If a website uses Sign in with Google, start that sign-in again '
+          'in Edge. Edge cookies and login sessions are not shared with '
+          'Champak\'s Browser.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
-          FilledButton(
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Keep Browsing'),
+          ),
+          FilledButton.icon(
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Open in Edge'),
             onPressed: () {
-              Navigator.pop(context);
-              _openGoogleSignInInside();
+              Navigator.pop(dialogContext);
+              unawaited(_openInEdgeForSignIn(restartUrl));
             },
-            child: const Text('G Inside'),
           ),
         ],
       ),
@@ -3755,7 +3837,10 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
               '5. Screenshot saves the visible current tab as a PNG in Pictures → Learn With Champak Screenshots. History shows recently visited pages. Privacy hides the selected tab when this browser loses focus.\n\n'
               '6. Timed lets you schedule a learning website to open automatically.\n\n'
               '7. Default Browser registers Champak\'s Desktop Browser with Windows and opens Default Apps, where Windows asks you to confirm it.\n\n'
-              '8. Use Learn With Champak, Inside Kashi, YouTube, WhatsApp Web, Google, Gmail and the other shortcuts for quick access.\n\n'
+              '8. Use Learn With Champak, Inside Kashi, YouTube, WhatsApp Web, Google and the other shortcuts for quick access. '
+              'Google Sign-in, G Account and Gmail open Microsoft Edge because Google blocks '
+              'authentication in embedded WebView2. Sign-in in Edge stays in Edge; '
+              'it cannot sign in the embedded website tab.\n\n'
               '9. Right-click anywhere on a web page for browser actions. Right-click a link for Open Here, New Tab, Copy Link, Download Link or Open Outside. Selected text can be copied or searched directly.\n\n'
               '10. Incognito opens a separate private window with its own tabs, '
               'cookies and sign-ins. Incognito tabs are not saved to session restore '
@@ -4392,6 +4477,15 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
                 subtitle: Text('Learn With Champak • Designed by Champak Roy'),
               ),
               ListTile(
+                leading: const Icon(Icons.login),
+                title: const Text('Google Sign-in in Microsoft Edge'),
+                subtitle: const Text('Google blocks authentication inside WebView2'),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _openGoogleSignInInEdge();
+                },
+              ),
+              ListTile(
                 leading: const Icon(Icons.visibility_off_outlined),
                 title: Text(_incognitoProcess ? 'New Incognito Tab' : 'New Incognito Window'),
                 subtitle: const Text('Private profile, separate from normal browsing'),
@@ -4710,17 +4804,24 @@ class _DesktopHomePageState extends State<DesktopHomePage> with WindowListener {
           icon: Icons.search,
           onPressed: () => _newTab(googleSearchUrl),
         ),
+        'google-signin': _ToolbarAction(
+          id: 'google-signin',
+          label: 'Google Sign-in',
+          icon: Icons.login,
+          onPressed: _openGoogleSignInInEdge,
+          important: true,
+        ),
         'g-account': _ToolbarAction(
           id: 'g-account',
-          label: 'G Account',
+          label: 'G Account (Edge)',
           icon: Icons.account_circle,
-          onPressed: _openGoogleAccountInside,
+          onPressed: _openGoogleAccountInEdge,
         ),
         'gmail': _ToolbarAction(
           id: 'gmail',
-          label: 'Gmail',
+          label: 'Gmail (Edge)',
           icon: Icons.mail,
-          onPressed: _openGmailInside,
+          onPressed: _openGmailInEdge,
         ),
         'add-bookmark': _ToolbarAction(
           id: 'add-bookmark',
