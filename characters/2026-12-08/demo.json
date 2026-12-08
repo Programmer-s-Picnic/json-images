@@ -1,0 +1,895 @@
+{
+  "format": "lwc-classroom-project",
+  "version": 1,
+  "project": {
+    "title": "Champuter & Anita — animation and narration library",
+    "channel": "Learn With Champak",
+    "website": "https://www.learnwithchampak.live/",
+    "language": "en-IN",
+    "cast": [
+      "champuter",
+      "anita"
+    ],
+    "audience": "Deep learners and video producers"
+  },
+  "classroom": {
+    "audience": false,
+    "anita": true,
+    "livingMotion": true,
+    "ambientSound": false
+  },
+  "teacher": {
+    "character": "champuter",
+    "initialPosition": "center",
+    "renderRotation": true,
+    "writingCamera": false
+  },
+  "director": {
+    "enabled": false
+  },
+  "branding": {
+    "enabled": false,
+    "intro": false,
+    "outro": false
+  },
+  "speechProfile": {
+    "lang": "en-IN",
+    "rate": 0.95,
+    "pitch": 1,
+    "volume": 0.95,
+    "lead": 0.12,
+    "hold": 0.15
+  },
+  "voiceStudio": {
+    "mode": "en",
+    "strict": false
+  },
+  "previewSettings": {
+    "version": 1,
+    "actors": {
+      "champuter": {
+        "name": "Champuter",
+        "shirt": "#1955a3",
+        "bottom": "#c9a879",
+        "shoes": "#25324b",
+        "skin": "#e9ae80",
+        "hair": "#30231c",
+        "glasses": true,
+        "braids": false,
+        "headphones": false,
+        "shorts": true,
+        "scale": 1
+      },
+      "anita": {
+        "name": "Anita",
+        "shirt": "#c6a1ef",
+        "bottom": "#3b70b1",
+        "shoes": "#8952bc",
+        "skin": "#e9ae80",
+        "hair": "#211d22",
+        "glasses": false,
+        "braids": true,
+        "headphones": true,
+        "shorts": false,
+        "scale": 0.94
+      }
+    },
+    "profiles": {
+      "en": {
+        "lang": "en-IN",
+        "champuter": {
+          "voice": "Microsoft Ravi",
+          "rate": 0.95,
+          "pitch": 1,
+          "volume": 0.95
+        },
+        "anita": {
+          "voice": "Microsoft Neerja",
+          "rate": 0.97,
+          "pitch": 1.07,
+          "volume": 0.95
+        }
+      },
+      "hi": {
+        "lang": "hi-IN",
+        "champuter": {
+          "voice": "Microsoft Madhur",
+          "rate": 0.94,
+          "pitch": 1,
+          "volume": 0.95
+        },
+        "anita": {
+          "voice": "Microsoft Swara",
+          "rate": 0.96,
+          "pitch": 1.06,
+          "volume": 0.95
+        }
+      }
+    },
+    "animations": {
+      "wave": {
+        "duration": 2.8,
+        "repeat": true,
+        "amplitude": 42
+      },
+      "point": {
+        "duration": 2.4,
+        "repeat": true,
+        "amplitude": 12
+      },
+      "think": {
+        "duration": 3.4,
+        "repeat": true,
+        "amplitude": 5
+      },
+      "type": {
+        "duration": 0.8,
+        "repeat": true,
+        "amplitude": 12
+      },
+      "celebrate": {
+        "duration": 1.25,
+        "repeat": true,
+        "amplitude": 30
+      },
+      "reach": {
+        "duration": 2.5,
+        "repeat": true,
+        "amplitude": 35
+      },
+      "carry": {
+        "duration": 4.5,
+        "repeat": true,
+        "amplitude": 8
+      },
+      "count": {
+        "duration": 1.1,
+        "repeat": true,
+        "amplitude": 18
+      },
+      "walk": {
+        "duration": 5,
+        "repeat": true,
+        "amplitude": 32
+      },
+      "talk": {
+        "duration": 2,
+        "repeat": true,
+        "amplitude": 18
+      },
+      "swing": {
+        "duration": 1.2,
+        "repeat": true,
+        "amplitude": 40
+      }
+    },
+    "defaultLanguage": "en",
+    "autoplay": false,
+    "subtitles": true,
+    "sceneGap": 0.8,
+    "backgrounds": [
+      "studio",
+      "board",
+      "laptop",
+      "ai",
+      "orchard",
+      "park",
+      "bench",
+      "sports"
+    ],
+    "referenceSheets": [
+      "champuter-anita-reference-01.png",
+      "champuter-anita-reference-02.png"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "greeting",
+      "title": "Welcome and greeting",
+      "type": "lesson",
+      "preview": {
+        "background": "studio",
+        "motions": {
+          "champuter": "wave",
+          "anita": "wave"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Welcome to Learn With Champak! Today, we will discover something new together.",
+              "textHi": "नमस्कार! Learn With Champak में आपका स्वागत है। आज हम साथ मिलकर कुछ नया सीखेंगे।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "Hello! I am Anita. Shall we begin?",
+              "textHi": "नमस्ते! मैं अनीता हूँ। शुरू करें?",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "whiteboard",
+      "title": "Explaining at the whiteboard",
+      "type": "lesson",
+      "preview": {
+        "background": "board",
+        "motions": {
+          "champuter": "point",
+          "anita": "think"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Look at this diagram. We learn by observing patterns, not just by memorising rules.",
+              "textHi": "इस diagram को देखिए। हम केवल rules याद नहीं करते, patterns को समझते हैं।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "I can see the pattern. But why does it work?",
+              "textHi": "Pattern दिख रहा है। लेकिन यह काम कैसे करता है?",
+              "style": "question",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "title": "Discussing at the laptop",
+      "type": "lesson",
+      "preview": {
+        "background": "laptop",
+        "motions": {
+          "champuter": "think",
+          "anita": "type"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Anita, try running this small Python program.",
+              "textHi": "अनीता, इस छोटे से Python program को run करो।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "I will change the input and see what happens.",
+              "textHi": "मैं input बदलकर देखती हूँ कि क्या होता है।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "Experimenting with AI and data",
+      "type": "lesson",
+      "preview": {
+        "background": "ai",
+        "motions": {
+          "champuter": "point",
+          "anita": "point"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "These dots represent examples from our training data.",
+              "textHi": "ये dots हमारे training data के examples हैं।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "If we group similar examples, we may discover something useful!",
+              "textHi": "अगर हम मिलते-जुलते examples को group करें, तो कुछ नया पता चल सकता है!",
+              "style": "emphasis",
+              "gesture": "emphasis",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "Thinking and questioning",
+      "type": "lesson",
+      "preview": {
+        "background": "studio",
+        "motions": {
+          "champuter": "think",
+          "anita": "think"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "There is more than one way to solve this problem.",
+              "textHi": "इस problem को solve करने का एक से अधिक तरीका है।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "What if we try a completely different approach?",
+              "textHi": "अगर हम बिल्कुल अलग तरीका अपनाएँ तो?",
+              "style": "question",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "Celebrating a discovery",
+      "type": "lesson",
+      "preview": {
+        "background": "laptop",
+        "motions": {
+          "champuter": "celebrate",
+          "anita": "celebrate"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Excellent! Our experiment worked.",
+              "textHi": "बहुत बढ़िया! हमारा experiment सफल रहा।",
+              "style": "emphasis",
+              "gesture": "emphasis",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "Yes! Now I understand why it works.",
+              "textHi": "हाँ! अब मुझे समझ में आ गया कि यह कैसे काम करता है।",
+              "style": "emphasis",
+              "gesture": "emphasis",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "title": "Gathering mangoes",
+      "type": "lesson",
+      "preview": {
+        "background": "orchard",
+        "motions": {
+          "champuter": "reach",
+          "anita": "reach"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "There are some ripe mangoes here. Let us collect them in baskets.",
+              "textHi": "यहाँ कुछ पके हुए आम हैं। इन्हें टोकरियों में रख लेते हैं।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "I will collect those from the other side.",
+              "textHi": "मैं दूसरी तरफ से आम ले आती हूँ।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "Sitting and counting mangoes",
+      "type": "lesson",
+      "preview": {
+        "background": "orchard",
+        "motions": {
+          "champuter": "carry",
+          "anita": "count"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Anita, I found some more mangoes. Here they are.",
+              "textHi": "अनीता, कुछ और आम मिले हैं। ये लो।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "Oh! My count has changed. Let us organise them into groups.",
+              "textHi": "अरे! अब गिनती बदल गई। इन्हें अलग-अलग groups में रखते हैं।",
+              "style": "question",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "walking",
+      "title": "Walking and discussing",
+      "type": "lesson",
+      "preview": {
+        "background": "park",
+        "motions": {
+          "champuter": "walk",
+          "anita": "walk"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "We can learn a great deal by looking at everyday problems.",
+              "textHi": "रोज़मर्रा की समस्याओं को देखकर हम बहुत कुछ सीख सकते हैं।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "And we can turn those observations into algorithms.",
+              "textHi": "और उन observations को algorithms में बदल सकते हैं।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "Conversation on a park bench",
+      "type": "lesson",
+      "preview": {
+        "background": "bench",
+        "motions": {
+          "champuter": "talk",
+          "anita": "think"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "An algorithm is not necessarily a computer program. It is a method of solving a problem.",
+              "textHi": "Algorithm का मतलब केवल computer program नहीं है। यह problem solve करने का तरीका है।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "So I can work out the method before writing the code.",
+              "textHi": "तो code लिखने से पहले मैं तरीका सोच सकती हूँ।",
+              "style": "question",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "title": "Playing table tennis",
+      "type": "lesson",
+      "preview": {
+        "background": "sports",
+        "motions": {
+          "champuter": "swing",
+          "anita": "swing"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Watch the ball, judge its movement, and respond.",
+              "textHi": "गेंद को देखो, उसकी दिशा समझो और फिर जवाब दो।",
+              "style": "explain",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "Practice helps me improve my prediction!",
+              "textHi": "Practice से मेरा prediction बेहतर हो रहा है!",
+              "style": "emphasis",
+              "gesture": "emphasis",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "farewell",
+      "title": "Farewell and invitation",
+      "type": "lesson",
+      "preview": {
+        "background": "park",
+        "motions": {
+          "champuter": "wave",
+          "anita": "wave"
+        }
+      },
+      "actions": [
+        {
+          "action": "camera",
+          "target": "wide",
+          "duration": 0.35
+        },
+        {
+          "action": "speak",
+          "speaker": "champuter",
+          "segments": [
+            {
+              "speaker": "champuter",
+              "text": "Thank you for learning with us. Keep experimenting and asking questions.",
+              "textHi": "हमारे साथ सीखने के लिए धन्यवाद। प्रयोग करते रहिए और सवाल पूछते रहिए।",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Ravi",
+              "rate": 0.95,
+              "pitch": 1,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "speak",
+          "speaker": "anita",
+          "segments": [
+            {
+              "speaker": "anita",
+              "text": "See you in the next video. Goodbye!",
+              "textHi": "अगले video में मिलते हैं। फिर मिलेंगे!",
+              "style": "friendly",
+              "gesture": "explain",
+              "voice": "Microsoft Neerja",
+              "rate": 0.97,
+              "pitch": 1.07,
+              "volume": 0.95,
+              "pauseAfter": 0.55
+            }
+          ]
+        },
+        {
+          "action": "wait",
+          "duration": 0.8
+        }
+      ]
+    }
+  ]
+}
