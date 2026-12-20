@@ -1,0 +1,106 @@
+[
+  {
+    "id": "A1",
+    "solution": "solutions/assignment-01.py",
+    "cases": [
+      {
+        "stdin": "3\n5\n8\n5\n",
+        "stdout": "[5, 8, 5]\n"
+      },
+      {
+        "stdin": "0\n",
+        "stdout": "[]\n"
+      }
+    ]
+  },
+  {
+    "id": "A2",
+    "solution": "solutions/assignment-02.py",
+    "cases": [
+      {
+        "stdin": "3\n10\n20\n30\n",
+        "stdout": "60\n20.0\n"
+      },
+      {
+        "stdin": "0\n",
+        "stdout": "No values\n"
+      },
+      {
+        "stdin": "2\n9\n12\n",
+        "stdout": "21\n10.5\n"
+      }
+    ]
+  },
+  {
+    "id": "A3",
+    "solution": "solutions/assignment-03.py",
+    "cases": [
+      {
+        "stdin": "5\n40\n39\n90\n0\n70\n",
+        "stdout": "3\n2\n"
+      },
+      {
+        "stdin": "0\n",
+        "stdout": "0\n0\n"
+      },
+      {
+        "stdin": "2\n40\n40\n",
+        "stdout": "2\n0\n"
+      }
+    ]
+  },
+  {
+    "id": "A4",
+    "solution": "solutions/assignment-04.py",
+    "cases": [
+      {
+        "stdin": "5\n101\n102\n101\n103\n102\n",
+        "stdout": "3\n"
+      },
+      {
+        "stdin": "0\n",
+        "stdout": "0\n"
+      },
+      {
+        "stdin": "3\n101\n101\n101\n",
+        "stdout": "1\n"
+      }
+    ]
+  },
+  {
+    "id": "A5",
+    "solution": "solutions/assignment-05.py",
+    "cases": [
+      {
+        "stdin": "102\n",
+        "stdout": "82\n"
+      },
+      {
+        "stdin": "104\n",
+        "stdout": "Not found\n"
+      },
+      {
+        "stdin": "101\n",
+        "stdout": "75\n"
+      }
+    ]
+  },
+  {
+    "id": "A6",
+    "solution": "solutions/assignment-06.py",
+    "cases": [
+      {
+        "stdin": "5\n75\n82\n91\n68\n87\n",
+        "stdout": "Total: 403\nAverage: 80.6\nPassed: 5\nFailed: 0\n"
+      },
+      {
+        "stdin": "0\n",
+        "stdout": "No marks entered\n"
+      },
+      {
+        "stdin": "3\n39\n40\n90\n",
+        "stdout": "Total: 169\nAverage: 56.333333333333336\nPassed: 2\nFailed: 1\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "episode": 1,
+  "language": "hi",
+  "assumptions": "N non-negative है। Marks 0 से 100 तक valid integers हैं। हर integer अलग line में दें।",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "N numbers पढ़ें और list display करें",
+      "problem": "N और फिर N integers पढ़ें, list print करें।",
+      "hint": "[] से शुरू करके append करें।",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "3\n5\n8\n5\n",
+          "stdout": "[5, 8, 5]\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "[]\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Total और average",
+      "problem": "N integers पढ़ें, total और average अलग lines में print करें। Zero values पर No values print करें।",
+      "hint": "Loop और division से पहले len(a) check करें।",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "3\n10\n20\n30\n",
+          "stdout": "60\n20.0\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "No values\n"
+        },
+        {
+          "stdin": "2\n9\n12\n",
+          "stdout": "21\n10.5\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Passed और failed",
+      "problem": "N marks पढ़ें। Passed फिर failed count अलग lines में print करें। Pass mark 40 है।",
+      "hint": "m >= 40 होने पर passed बढ़ाएँ।",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "5\n40\n39\n90\n0\n70\n",
+          "stdout": "3\n2\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n0\n"
+        },
+        {
+          "stdin": "2\n40\n40\n",
+          "stdout": "2\n0\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Unique attendance",
+      "problem": "N roll-number entries पढ़ें। अलग-अलग roll numbers की संख्या print करें।",
+      "hint": "set() से शुरू करें और add() करें।",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "5\n101\n102\n101\n103\n102\n",
+          "stdout": "3\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n"
+        },
+        {
+          "stdin": "3\n101\n101\n101\n",
+          "stdout": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Roll number से marks खोजें",
+      "problem": "Dictionary {101:75, 102:82, 103:91} लें। Roll number पढ़ें; marks मिले तो print करें, नहीं तो Not found।",
+      "hint": "Indexing से पहले roll in marks check करें।",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "102\n",
+          "stdout": "82\n"
+        },
+        {
+          "stdin": "104\n",
+          "stdout": "Not found\n"
+        },
+        {
+          "stdin": "101\n",
+          "stdout": "75\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Examination result analyser",
+      "problem": "N marks पढ़ें और sample जैसा Total, Average, Passed, Failed print करें। N=0 में No marks entered print करें।",
+      "hint": "Assignment 2 और 3 मिलाएँ; zero division से बचें।",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "5\n75\n82\n91\n68\n87\n",
+          "stdout": "Total: 403\nAverage: 80.6\nPassed: 5\nFailed: 0\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "No marks entered\n"
+        },
+        {
+          "stdin": "3\n39\n40\n90\n",
+          "stdout": "Total: 169\nAverage: 56.333333333333336\nPassed: 2\nFailed: 1\n"
+        }
+      ]
+    }
+  ]
+}

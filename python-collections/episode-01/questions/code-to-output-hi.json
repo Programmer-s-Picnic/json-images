@@ -1,0 +1,154 @@
+{
+  "title": "Python Collections — Code-To-Output (Hinglish)",
+  "subtitle": "Episode 1 • 10 questions",
+  "kicker": "Learn With Champak • Python Collections",
+  "instructions": "सही उत्तर चुनें।",
+  "footer": "Learn With Champak",
+  "seo": {
+    "enabled": true,
+    "title": "Python Collections — Code-To-Output (Hinglish)",
+    "description": "Introduction to Python collections assessment",
+    "language": "hi-IN",
+    "educationalLevel": "Beginner"
+  },
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "cto-01",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "marks = [75, 82, 91]\nprint(marks[0])",
+      "options": [
+        "75",
+        "82",
+        "91",
+        "0"
+      ],
+      "answer": "75",
+      "explanation": "पहला index zero होता है।"
+    },
+    {
+      "id": "cto-02",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "a = [10, 20, 10, 30]\nprint(len(a))",
+      "options": [
+        "4",
+        "3",
+        "10",
+        "30"
+      ],
+      "answer": "4",
+      "explanation": "List में duplicate elements भी गिने जाते हैं।"
+    },
+    {
+      "id": "cto-03",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "a = []\na.append(20)\na.append(40)\nprint(a)",
+      "options": [
+        "[20, 40]",
+        "[40, 20]",
+        "[20]",
+        "[]"
+      ],
+      "answer": "[20, 40]",
+      "explanation": "append अंत में element जोड़ता है।"
+    },
+    {
+      "id": "cto-04",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "a = [10, 20, 30]\na[1] = 99\nprint(a)",
+      "options": [
+        "[10, 99, 30]",
+        "[99, 20, 30]",
+        "[10, 20, 99]",
+        "[10, 20, 30]"
+      ],
+      "answer": "[10, 99, 30]",
+      "explanation": "Index 1 दूसरी position है।"
+    },
+    {
+      "id": "cto-05",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "for m in [7, 8, 9]:\n    print(m)",
+      "options": [
+        "7\n8\n9",
+        "7 8 9",
+        "0\n1\n2",
+        "9\n8\n7"
+      ],
+      "answer": "7\n8\n9",
+      "explanation": "Loop हर value को order में लेता है।"
+    },
+    {
+      "id": "cto-06",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "total = 0\nfor m in [2, 4, 6]:\n    total = total + m\nprint(total)",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "0"
+      ],
+      "answer": "12",
+      "explanation": "सभी values जोड़ने पर 12 आता है।"
+    },
+    {
+      "id": "cto-07",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "p = (5, 4)\nprint(p[1])",
+      "options": [
+        "4",
+        "5",
+        "1",
+        "(5, 4)"
+      ],
+      "answer": "4",
+      "explanation": "Index 1 tuple का दूसरा element देता है।"
+    },
+    {
+      "id": "cto-08",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "s = {101, 102, 101, 103}\nprint(len(s))",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "101"
+      ],
+      "answer": "3",
+      "explanation": "Set केवल unique elements रखता है।"
+    },
+    {
+      "id": "cto-09",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "marks = {101: 75, 102: 82}\nprint(marks[102])",
+      "options": [
+        "82",
+        "75",
+        "102",
+        "2"
+      ],
+      "answer": "82",
+      "explanation": "Dictionary में key से value मिलती है।"
+    },
+    {
+      "id": "cto-10",
+      "question": "इस Python program का output क्या होगा?",
+      "code": "d = {101: 75, 102: 82}\nprint(75 in d)",
+      "options": [
+        "False",
+        "True",
+        "75",
+        "KeyError"
+      ],
+      "answer": "False",
+      "explanation": "Dictionary में in keys को check करता है, values को नहीं।"
+    }
+  ]
+}

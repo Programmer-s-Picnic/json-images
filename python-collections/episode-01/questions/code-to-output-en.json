@@ -1,0 +1,154 @@
+{
+  "title": "Python Collections — Code-To-Output (English)",
+  "subtitle": "Episode 1 • 10 questions",
+  "kicker": "Learn With Champak • Python Collections",
+  "instructions": "Select the correct option.",
+  "footer": "Learn With Champak",
+  "seo": {
+    "enabled": true,
+    "title": "Python Collections — Code-To-Output (English)",
+    "description": "Introduction to Python collections assessment",
+    "language": "en-IN",
+    "educationalLevel": "Beginner"
+  },
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "cto-01",
+      "question": "What is the exact output of this Python program?",
+      "code": "marks = [75, 82, 91]\nprint(marks[0])",
+      "options": [
+        "75",
+        "82",
+        "91",
+        "0"
+      ],
+      "answer": "75",
+      "explanation": "The first index is zero."
+    },
+    {
+      "id": "cto-02",
+      "question": "What is the exact output of this Python program?",
+      "code": "a = [10, 20, 10, 30]\nprint(len(a))",
+      "options": [
+        "4",
+        "3",
+        "10",
+        "30"
+      ],
+      "answer": "4",
+      "explanation": "A list retains duplicates."
+    },
+    {
+      "id": "cto-03",
+      "question": "What is the exact output of this Python program?",
+      "code": "a = []\na.append(20)\na.append(40)\nprint(a)",
+      "options": [
+        "[20, 40]",
+        "[40, 20]",
+        "[20]",
+        "[]"
+      ],
+      "answer": "[20, 40]",
+      "explanation": "append adds an element at the end."
+    },
+    {
+      "id": "cto-04",
+      "question": "What is the exact output of this Python program?",
+      "code": "a = [10, 20, 30]\na[1] = 99\nprint(a)",
+      "options": [
+        "[10, 99, 30]",
+        "[99, 20, 30]",
+        "[10, 20, 99]",
+        "[10, 20, 30]"
+      ],
+      "answer": "[10, 99, 30]",
+      "explanation": "Index 1 is the second position."
+    },
+    {
+      "id": "cto-05",
+      "question": "What is the exact output of this Python program?",
+      "code": "for m in [7, 8, 9]:\n    print(m)",
+      "options": [
+        "7\n8\n9",
+        "7 8 9",
+        "0\n1\n2",
+        "9\n8\n7"
+      ],
+      "answer": "7\n8\n9",
+      "explanation": "The loop visits each value in order."
+    },
+    {
+      "id": "cto-06",
+      "question": "What is the exact output of this Python program?",
+      "code": "total = 0\nfor m in [2, 4, 6]:\n    total = total + m\nprint(total)",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "0"
+      ],
+      "answer": "12",
+      "explanation": "The accumulated sum is 12."
+    },
+    {
+      "id": "cto-07",
+      "question": "What is the exact output of this Python program?",
+      "code": "p = (5, 4)\nprint(p[1])",
+      "options": [
+        "4",
+        "5",
+        "1",
+        "(5, 4)"
+      ],
+      "answer": "4",
+      "explanation": "Index 1 selects the second tuple element."
+    },
+    {
+      "id": "cto-08",
+      "question": "What is the exact output of this Python program?",
+      "code": "s = {101, 102, 101, 103}\nprint(len(s))",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "101"
+      ],
+      "answer": "3",
+      "explanation": "A set stores unique elements."
+    },
+    {
+      "id": "cto-09",
+      "question": "What is the exact output of this Python program?",
+      "code": "marks = {101: 75, 102: 82}\nprint(marks[102])",
+      "options": [
+        "82",
+        "75",
+        "102",
+        "2"
+      ],
+      "answer": "82",
+      "explanation": "A dictionary uses a key to retrieve its value."
+    },
+    {
+      "id": "cto-10",
+      "question": "What is the exact output of this Python program?",
+      "code": "d = {101: 75, 102: 82}\nprint(75 in d)",
+      "options": [
+        "False",
+        "True",
+        "75",
+        "KeyError"
+      ],
+      "answer": "False",
+      "explanation": "Dictionary membership checks keys, not values."
+    }
+  ]
+}

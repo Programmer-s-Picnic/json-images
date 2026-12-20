@@ -1,0 +1,129 @@
+{
+  "episode": 1,
+  "language": "en",
+  "assumptions": "N is non-negative; marks are valid integers from 0 to 100. Input is one integer per line.",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "Read and display N numbers",
+      "problem": "Read N, then N integers, and print the list.",
+      "hint": "Start with [] and append.",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "3\n5\n8\n5\n",
+          "stdout": "[5, 8, 5]\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "[]\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Total and average",
+      "problem": "Read N integers and print total and average on separate lines. For zero values, print No values.",
+      "hint": "Use a loop and check len(a) before division.",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "3\n10\n20\n30\n",
+          "stdout": "60\n20.0\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "No values\n"
+        },
+        {
+          "stdin": "2\n9\n12\n",
+          "stdout": "21\n10.5\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Passed and failed",
+      "problem": "Read N marks. Print passed count then failed count, each on its own line. Pass mark is 40.",
+      "hint": "Increment passed if m >= 40.",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "5\n40\n39\n90\n0\n70\n",
+          "stdout": "3\n2\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n0\n"
+        },
+        {
+          "stdin": "2\n40\n40\n",
+          "stdout": "2\n0\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Unique attendance",
+      "problem": "Read N roll-number entries. Print the number of distinct roll numbers.",
+      "hint": "Start with set() and use add().",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "5\n101\n102\n101\n103\n102\n",
+          "stdout": "3\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n"
+        },
+        {
+          "stdin": "3\n101\n101\n101\n",
+          "stdout": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Lookup by roll number",
+      "problem": "Use the dictionary {101:75, 102:82, 103:91}. Read a roll number; print marks if found, otherwise Not found.",
+      "hint": "Check roll in marks before indexing.",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "102\n",
+          "stdout": "82\n"
+        },
+        {
+          "stdin": "104\n",
+          "stdout": "Not found\n"
+        },
+        {
+          "stdin": "101\n",
+          "stdout": "75\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Examination result analyser",
+      "problem": "Read N marks, print Total, Average, Passed and Failed as shown in the reference sample. For N=0 print No marks entered.",
+      "hint": "Combine assignments 2 and 3; guard against division by zero.",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "5\n75\n82\n91\n68\n87\n",
+          "stdout": "Total: 403\nAverage: 80.6\nPassed: 5\nFailed: 0\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "No marks entered\n"
+        },
+        {
+          "stdin": "3\n39\n40\n90\n",
+          "stdout": "Total: 169\nAverage: 56.333333333333336\nPassed: 2\nFailed: 1\n"
+        }
+      ]
+    }
+  ]
+}
