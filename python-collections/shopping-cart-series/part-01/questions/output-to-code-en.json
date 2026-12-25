@@ -1,0 +1,145 @@
+{
+  "title": "Intelligent Shopping Cart Part 1 — output-to-code (en)",
+  "subtitle": "10 questions",
+  "instructions": "Choose one option.",
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "otc-01",
+      "question": "Which program produces this exact output?",
+      "output": "['Milk', 'Bread']",
+      "options": [
+        "cart=['Milk']; cart.append('Bread'); print(cart)",
+        "cart=['Bread']; cart.append('Milk'); print(cart)",
+        "cart=['Milk']; print(cart)",
+        "cart=['Milk','Bread']; cart.pop(); print(cart)"
+      ],
+      "answer": "cart=['Milk']; cart.append('Bread'); print(cart)",
+      "explanation": "Append Bread after Milk."
+    },
+    {
+      "id": "otc-02",
+      "question": "Which program produces this exact output?",
+      "output": "Milk",
+      "options": [
+        "p=('M01','Milk',30); print(p[1])",
+        "p=('M01','Milk',30); print(p[0])",
+        "p=('M01','Milk',30); print(p[2])",
+        "p=('M01','Milk',30); print(p[-1])"
+      ],
+      "answer": "p=('M01','Milk',30); print(p[1])",
+      "explanation": "Index 1 selects the name."
+    },
+    {
+      "id": "otc-03",
+      "question": "Which program produces this exact output?",
+      "output": "2",
+      "options": [
+        "cart=['Milk','Bread','Milk']; print(cart.count('Milk'))",
+        "cart=['Milk','Bread','Milk']; print(len(cart))",
+        "cart=['Milk','Bread','Milk']; print(cart.count('Bread'))",
+        "cart=['Milk','Bread','Milk']; print(cart.index('Milk'))"
+      ],
+      "answer": "cart=['Milk','Bread','Milk']; print(cart.count('Milk'))",
+      "explanation": "Count returns occurrences."
+    },
+    {
+      "id": "otc-04",
+      "question": "Which program produces this exact output?",
+      "output": "40",
+      "options": [
+        "p={'B01':('Bread',40)}; print(p['B01'][1])",
+        "p={'B01':('Bread',40)}; print(p['B01'][0])",
+        "p={'B01':('Bread',40)}; print(len(p))",
+        "p={'B01':('Bread',40)}; print(p.get('X99',0))"
+      ],
+      "answer": "p={'B01':('Bread',40)}; print(p['B01'][1])",
+      "explanation": "Retrieve value, then choose price at index 1."
+    },
+    {
+      "id": "otc-05",
+      "question": "Which program produces this exact output?",
+      "output": "0",
+      "options": [
+        "cart={}; print(cart.get('M01',0))",
+        "cart={}; print(cart.get('M01',1))",
+        "cart={'M01':2}; print(cart.get('M01',0))",
+        "cart={'M01':3}; print(cart.get('M01',0))"
+      ],
+      "answer": "cart={}; print(cart.get('M01',0))",
+      "explanation": "get returns default for missing key."
+    },
+    {
+      "id": "otc-06",
+      "question": "Which program produces this exact output?",
+      "output": "{'M01': 3}",
+      "options": [
+        "cart={'M01':2}; cart['M01']+=1; print(cart)",
+        "cart={'M01':2}; cart['M01']=1; print(cart)",
+        "cart={'M01':2}; cart['M01']-=1; print(cart)",
+        "cart={'M01':2}; print(cart)"
+      ],
+      "answer": "cart={'M01':2}; cart['M01']+=1; print(cart)",
+      "explanation": "Increment existing quantity."
+    },
+    {
+      "id": "otc-07",
+      "question": "Which program produces this exact output?",
+      "output": "100",
+      "options": [
+        "q={'M01':2,'B01':1}; p={'M01':30,'B01':40}; print(sum(q[k]*p[k] for k in q))",
+        "q={'M01':2,'B01':1}; print(sum(q.values()))",
+        "p={'M01':30,'B01':40}; print(sum(p.values()))",
+        "q={'M01':2,'B01':1}; print(len(q))"
+      ],
+      "answer": "q={'M01':2,'B01':1}; p={'M01':30,'B01':40}; print(sum(q[k]*p[k] for k in q))",
+      "explanation": "Multiply quantity and price per code, then sum."
+    },
+    {
+      "id": "otc-08",
+      "question": "Which program produces this exact output?",
+      "output": "{}",
+      "options": [
+        "cart={'M01':1}; del cart['M01']; print(cart)",
+        "cart={'M01':1}; cart['M01']=0; print(cart)",
+        "cart={'M01':1}; print(cart)",
+        "cart={'M01':1}; cart['B01']=0; print(cart)"
+      ],
+      "answer": "cart={'M01':1}; del cart['M01']; print(cart)",
+      "explanation": "Delete the key itself."
+    },
+    {
+      "id": "otc-09",
+      "question": "Which program produces this exact output?",
+      "output": "False",
+      "options": [
+        "p={'M01':30}; print('M02' in p)",
+        "p={'M01':30}; print('M01' in p)",
+        "p={'M01':30}; print(30 in p.values())",
+        "p={'M01':30}; print(len(p)==1)"
+      ],
+      "answer": "p={'M01':30}; print('M02' in p)",
+      "explanation": "Dictionary membership checks keys."
+    },
+    {
+      "id": "otc-10",
+      "question": "Which program produces this exact output?",
+      "output": "['Milk']",
+      "options": [
+        "cart=['Milk']; other=cart.copy(); other.append('Bread'); print(cart)",
+        "cart=['Milk']; other=cart; other.append('Bread'); print(cart)",
+        "cart=['Milk']; cart.append('Bread'); print(cart)",
+        "cart=['Milk']; cart.pop(); print(cart)"
+      ],
+      "answer": "cart=['Milk']; other=cart.copy(); other.append('Bread'); print(cart)",
+      "explanation": "Copy creates a new outer list."
+    }
+  ]
+}

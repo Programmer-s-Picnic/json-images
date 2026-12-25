@@ -1,0 +1,113 @@
+{
+  "episode": 1,
+  "language": "hi",
+  "assumptions": "Python 3 में दिए गए input format का पालन करें।",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "N items पढ़कर list बनाएं",
+      "problem": "N और फिर N product names पढ़कर list print करें।",
+      "hint": "Loop में append प्रयोग करें。",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "3\nMilk\nBread\nMilk\n",
+          "stdout": "['Milk', 'Bread', 'Milk']\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "[]\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Product codes गिनें",
+      "problem": "N codes पढ़ें, फिर search code पढ़कर उसकी quantity print करें।",
+      "hint": "list.count प्रयोग करें।",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "4\nM01\nB01\nM01\nT01\nM01\n",
+          "stdout": "2\n"
+        },
+        {
+          "stdin": "0\nE01\n",
+          "stdout": "0\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Product lookup",
+      "problem": "M01 Milk 30, B01 Bread 40, T01 Butter 55. Code पढ़कर name price print करें; missing हो तो Not found।",
+      "hint": "Dictionary of tuples और get प्रयोग करें।",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "B01\n",
+          "stdout": "Bread 40\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "Not found\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Total bill",
+      "problem": "M01 30, B01 40, T01 55. N valid codes पढ़ें, हर unit की एक line, total print करें।",
+      "hint": "Loop में price जोड़ें।",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "3\nM01\nB01\nM01\n",
+          "stdout": "100\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Safe quantity changes",
+      "problem": "M01:2, B01:1 से शुरू करें। Code और integer quantity लें। Zero हटाए, negative या unknown code पर cart न बदलें। Cart print करें।",
+      "hint": "Code और quantity check करें; pop प्रयोग करें।",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "M01\n0\n",
+          "stdout": "{'B01': 1}\n"
+        },
+        {
+          "stdin": "B01\n-1\n",
+          "stdout": "{'M01': 2, 'B01': 1}\n"
+        },
+        {
+          "stdin": "X99\n1\n",
+          "stdout": "{'M01': 2, 'B01': 1}\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Co-purchases गिनें",
+      "problem": "N lines पढ़ें, हर line में तीन distinct codes। अगली line में दो target codes और एक अलग candidate code पढ़ें। तीनों codes वाले baskets गिनें। यह co-occurrence count है, prediction नहीं।",
+      "hint": "in और counter प्रयोग करें।",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "4\nM01 B01 T01\nM01 B01 T01\nM01 B01 E01\nB01 T01 E01\nM01 B01 T01\n",
+          "stdout": "2\n"
+        },
+        {
+          "stdin": "0\nM01 B01 T01\n",
+          "stdout": "0\n"
+        }
+      ]
+    }
+  ]
+}

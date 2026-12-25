@@ -1,0 +1,113 @@
+{
+  "episode": 1,
+  "language": "en",
+  "assumptions": "Use Python 3. Follow the stated input format exactly.",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "Variable basket",
+      "problem": "Read N, then N product names; print the list.",
+      "hint": "Use append inside a loop.",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "3\nMilk\nBread\nMilk\n",
+          "stdout": "['Milk', 'Bread', 'Milk']\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "[]\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Count product codes",
+      "problem": "Read N codes, then a code to search; print its quantity.",
+      "hint": "Use list.count.",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "4\nM01\nB01\nM01\nT01\nM01\n",
+          "stdout": "2\n"
+        },
+        {
+          "stdin": "0\nE01\n",
+          "stdout": "0\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Product lookup",
+      "problem": "Use M01 Milk 30, B01 Bread 40, T01 Butter 55. Read a code; print name and price or Not found.",
+      "hint": "Use a dictionary of tuples and get.",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "B01\n",
+          "stdout": "Bread 40\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "Not found\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Total bill",
+      "problem": "Use M01 30, B01 40, T01 55. Read N valid product codes (one per unit); print total.",
+      "hint": "Accumulate the price in a loop.",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "3\nM01\nB01\nM01\n",
+          "stdout": "100\n"
+        },
+        {
+          "stdin": "0\n",
+          "stdout": "0\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Safe quantity changes",
+      "problem": "Start with M01: 2, B01: 1. Read a code and integer quantity; zero removes, negative or unknown code leaves cart unchanged. Print the cart.",
+      "hint": "Check code, then quantity; use pop.",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "M01\n0\n",
+          "stdout": "{'B01': 1}\n"
+        },
+        {
+          "stdin": "B01\n-1\n",
+          "stdout": "{'M01': 2, 'B01': 1}\n"
+        },
+        {
+          "stdin": "X99\n1\n",
+          "stdout": "{'M01': 2, 'B01': 1}\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Count co-purchases",
+      "problem": "Read N lines, each three distinct space-separated codes. Read two distinct target codes and a third distinct candidate code on one line. Count baskets containing all three codes. This is a co-occurrence count, not a prediction.",
+      "hint": "Use in and a counter.",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "4\nM01 B01 T01\nM01 B01 T01\nM01 B01 E01\nB01 T01 E01\nM01 B01 T01\n",
+          "stdout": "2\n"
+        },
+        {
+          "stdin": "0\nM01 B01 T01\n",
+          "stdout": "0\n"
+        }
+      ]
+    }
+  ]
+}

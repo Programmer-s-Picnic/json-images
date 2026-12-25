@@ -1,0 +1,145 @@
+{
+  "title": "Intelligent Shopping Cart Part 1 — code-to-output (hi)",
+  "subtitle": "10 questions",
+  "instructions": "Choose one option.",
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "cto-01",
+      "question": "सही output क्या होगा?",
+      "code": "cart = ['Milk','Bread','Milk']\nprint(len(cart), cart.count('Milk'))",
+      "options": [
+        "3 2",
+        "2 3",
+        "3 1",
+        "2 1"
+      ],
+      "answer": "3 2",
+      "explanation": "len सभी positions गिनता है; count matching items गिनता है।"
+    },
+    {
+      "id": "cto-02",
+      "question": "सही output क्या होगा?",
+      "code": "cart = ['Milk','Bread']\ncart.append('Butter')\nprint(cart[-1])",
+      "options": [
+        "Butter",
+        "Milk",
+        "Bread",
+        "-1"
+      ],
+      "answer": "Butter",
+      "explanation": "Append अंत में जोड़ता है; -1 आखिरी element देता है।"
+    },
+    {
+      "id": "cto-03",
+      "question": "सही output क्या होगा?",
+      "code": "cart = ['Milk','Bread','Milk']\ncart.remove('Milk')\nprint(cart)",
+      "options": [
+        "['Bread', 'Milk']",
+        "['Bread']",
+        "['Milk', 'Bread']",
+        "[]"
+      ],
+      "answer": "['Bread', 'Milk']",
+      "explanation": "remove केवल पहला matching value हटाता है।"
+    },
+    {
+      "id": "cto-04",
+      "question": "सही output क्या होगा?",
+      "code": "p = ('M01','Milk',30)\ncode,name,price = p\nprint(price)",
+      "options": [
+        "30",
+        "Milk",
+        "M01",
+        "2"
+      ],
+      "answer": "30",
+      "explanation": "Unpacking हर field को corresponding name देता है।"
+    },
+    {
+      "id": "cto-05",
+      "question": "सही output क्या होगा?",
+      "code": "products={'M01':('Milk',30),'B01':('Bread',40)}\nprint(products['B01'][1])",
+      "options": [
+        "40",
+        "Bread",
+        "30",
+        "B01"
+      ],
+      "answer": "40",
+      "explanation": "पहले key lookup, फिर tuple index 1।"
+    },
+    {
+      "id": "cto-06",
+      "question": "सही output क्या होगा?",
+      "code": "cart={}\nfor code in ['M01','B01','M01']:\n    cart[code]=cart.get(code,0)+1\nprint(cart['M01'])",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": "2",
+      "explanation": "M01 दो बार आता है।"
+    },
+    {
+      "id": "cto-07",
+      "question": "सही output क्या होगा?",
+      "code": "cart={'M01':2,'B01':1}\nprint(len(cart),sum(cart.values()))",
+      "options": [
+        "2 3",
+        "3 2",
+        "2 2",
+        "3 3"
+      ],
+      "answer": "2 3",
+      "explanation": "len keys गिनता है, values का sum units गिनता है।"
+    },
+    {
+      "id": "cto-08",
+      "question": "सही output क्या होगा?",
+      "code": "cart={'M01':2,'B01':1}\nprices={'M01':30,'B01':40}\ntotal=0\nfor k,q in cart.items():\n    total+=prices[k]*q\nprint(total)",
+      "options": [
+        "100",
+        "70",
+        "90",
+        "155"
+      ],
+      "answer": "100",
+      "explanation": "दो गुना 30 और एक गुना 40।"
+    },
+    {
+      "id": "cto-09",
+      "question": "सही output क्या होगा?",
+      "code": "cart={'M01':1}\ncart['M01']-=1\nif cart['M01']==0:\n    del cart['M01']\nprint(cart)",
+      "options": [
+        "{}",
+        "{'M01': 0}",
+        "{'M01': 1}",
+        "None"
+      ],
+      "answer": "{}",
+      "explanation": "Decrement के बाद zero पर delete होता है।"
+    },
+    {
+      "id": "cto-10",
+      "question": "सही output क्या होगा?",
+      "code": "cart=['Milk']\nother=cart\nother.append('Bread')\nprint(cart)",
+      "options": [
+        "['Milk', 'Bread']",
+        "['Milk']",
+        "['Bread']",
+        "[]"
+      ],
+      "answer": "['Milk', 'Bread']",
+      "explanation": "दोनों names उसी list को refer करते हैं।"
+    }
+  ]
+}
