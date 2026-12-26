@@ -1,0 +1,113 @@
+{
+  "episode": 2,
+  "language": "hi",
+  "assumptions": "Python 3 इस्तेमाल करें। Input format ठीक से follow करें।",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "Product records",
+      "problem": "तीन lines में code, name और price पढ़ें। Product बनाकर code, name, price print करें।",
+      "hint": "Instance बनाकर attributes access करें।",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "M01\nMilk\n30\n",
+          "stdout": "M01 Milk 30\n"
+        },
+        {
+          "stdin": "E01\nEggs\n60\n",
+          "stdout": "E01 Eggs 60\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Safe catalogue lookup",
+      "problem": "M01 Milk 30 और B01 Bread 40 रखें। Code पढ़कर name और price या Not found print करें।",
+      "hint": "Code से Product object वाली dictionary बनाएं।",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "B01\n",
+          "stdout": "Bread 40\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "Not found\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "CartItem amount",
+      "problem": "Price और positive quantity पढ़ें; Product और CartItem बनाकर amount print करें।",
+      "hint": "CartItem अपना amount calculate करती है।",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "30\n2\n",
+          "stdout": "60\n"
+        },
+        {
+          "stdin": "55\n3\n",
+          "stdout": "165\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Independent shopping carts",
+      "problem": "दो customers की milk quantities पढ़ें। Independent carts बनाकर दोनों के totals print करें; milk Rs 30।",
+      "hint": "हर __init__ में dictionary बनाएं।",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "2\n5\n",
+          "stdout": "60 150\n"
+        },
+        {
+          "stdin": "0\n3\n",
+          "stdout": "0 90\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Discount method",
+      "problem": "Price और integer discount percentage (0–100) पढ़ें। Discounted amount का method लिखें और दो decimal places में print करें।",
+      "hint": "Price को (100 - percent) / 100 से multiply करें।",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "200\n10\n",
+          "stdout": "180.00\n"
+        },
+        {
+          "stdin": "55\n0\n",
+          "stdout": "55.00\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Co-purchase counts",
+      "problem": "एक product code पढ़ें। चार दिए baskets में chosen code वाले baskets के अन्य codes count करें। Alphabetical code और count print करें, नहीं तो None।",
+      "hint": "Matching baskets filter करें और हर अन्य code एक बार count करें।",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "M01\n",
+          "stdout": "B01 3\nE01 1\nT01 2\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "None\n"
+        },
+        {
+          "stdin": "B01\n",
+          "stdout": "E01 1\nM01 3\nT01 3\n"
+        }
+      ]
+    }
+  ]
+}

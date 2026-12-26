@@ -1,0 +1,113 @@
+{
+  "episode": 2,
+  "language": "en",
+  "assumptions": "Use Python 3. Follow the input format exactly.",
+  "assignments": [
+    {
+      "id": "A1",
+      "title": "Product records",
+      "problem": "Read a product code, name and whole-rupee price on three lines. Create Product and print its code, name and price.",
+      "hint": "Create an instance and access its fields.",
+      "solution": "solutions/assignment-01.py",
+      "cases": [
+        {
+          "stdin": "M01\nMilk\n30\n",
+          "stdout": "M01 Milk 30\n"
+        },
+        {
+          "stdin": "E01\nEggs\n60\n",
+          "stdout": "E01 Eggs 60\n"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Safe catalogue lookup",
+      "problem": "Use M01 Milk 30, B01 Bread 40. Read a code and print name and price or Not found.",
+      "hint": "Use a dictionary mapping codes to Product objects.",
+      "solution": "solutions/assignment-02.py",
+      "cases": [
+        {
+          "stdin": "B01\n",
+          "stdout": "Bread 40\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "Not found\n"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "CartItem amount",
+      "problem": "Read whole-rupee price and positive quantity; create Product and CartItem and print amount.",
+      "hint": "An item knows its own line amount.",
+      "solution": "solutions/assignment-03.py",
+      "cases": [
+        {
+          "stdin": "30\n2\n",
+          "stdout": "60\n"
+        },
+        {
+          "stdin": "55\n3\n",
+          "stdout": "165\n"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Independent shopping carts",
+      "problem": "Read two nonnegative milk quantities on separate lines. Create independent carts, add each quantity and print both totals at Rs 30 each.",
+      "hint": "Create the dictionary inside each __init__.",
+      "solution": "solutions/assignment-04.py",
+      "cases": [
+        {
+          "stdin": "2\n5\n",
+          "stdout": "60 150\n"
+        },
+        {
+          "stdin": "0\n3\n",
+          "stdout": "0 90\n"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Discount method",
+      "problem": "Read whole-rupee price and integer discount percentage (0–100). Add a method returning the discounted amount and print it to two decimal places.",
+      "hint": "Multiply by (100 - percent) / 100.",
+      "solution": "solutions/assignment-05.py",
+      "cases": [
+        {
+          "stdin": "200\n10\n",
+          "stdout": "180.00\n"
+        },
+        {
+          "stdin": "55\n0\n",
+          "stdout": "55.00\n"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Co-purchase counts",
+      "problem": "Read one product code. In four fictional baskets M01 B01 T01; M01 B01 T01; M01 B01 E01; B01 T01, count other codes appearing in baskets that contain the chosen code. Print codes in alphabetical order, with counts, or None.",
+      "hint": "Filter matching baskets and count each other code once per basket.",
+      "solution": "solutions/assignment-06.py",
+      "cases": [
+        {
+          "stdin": "M01\n",
+          "stdout": "B01 3\nE01 1\nT01 2\n"
+        },
+        {
+          "stdin": "X99\n",
+          "stdout": "None\n"
+        },
+        {
+          "stdin": "B01\n",
+          "stdout": "E01 1\nM01 3\nT01 3\n"
+        }
+      ]
+    }
+  ]
+}

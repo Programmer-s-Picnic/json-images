@@ -1,0 +1,90 @@
+[
+  {
+    "assignment": "A1",
+    "solution": "solutions/assignment-01.py",
+    "cases": [
+      {
+        "stdin": "M01\nMilk\n30\n",
+        "stdout": "M01 Milk 30\n"
+      },
+      {
+        "stdin": "E01\nEggs\n60\n",
+        "stdout": "E01 Eggs 60\n"
+      }
+    ]
+  },
+  {
+    "assignment": "A2",
+    "solution": "solutions/assignment-02.py",
+    "cases": [
+      {
+        "stdin": "B01\n",
+        "stdout": "Bread 40\n"
+      },
+      {
+        "stdin": "X99\n",
+        "stdout": "Not found\n"
+      }
+    ]
+  },
+  {
+    "assignment": "A3",
+    "solution": "solutions/assignment-03.py",
+    "cases": [
+      {
+        "stdin": "30\n2\n",
+        "stdout": "60\n"
+      },
+      {
+        "stdin": "55\n3\n",
+        "stdout": "165\n"
+      }
+    ]
+  },
+  {
+    "assignment": "A4",
+    "solution": "solutions/assignment-04.py",
+    "cases": [
+      {
+        "stdin": "2\n5\n",
+        "stdout": "60 150\n"
+      },
+      {
+        "stdin": "0\n3\n",
+        "stdout": "0 90\n"
+      }
+    ]
+  },
+  {
+    "assignment": "A5",
+    "solution": "solutions/assignment-05.py",
+    "cases": [
+      {
+        "stdin": "200\n10\n",
+        "stdout": "180.00\n"
+      },
+      {
+        "stdin": "55\n0\n",
+        "stdout": "55.00\n"
+      }
+    ]
+  },
+  {
+    "assignment": "A6",
+    "solution": "solutions/assignment-06.py",
+    "cases": [
+      {
+        "stdin": "M01\n",
+        "stdout": "B01 3\nE01 1\nT01 2\n"
+      },
+      {
+        "stdin": "X99\n",
+        "stdout": "None\n"
+      },
+      {
+        "stdin": "B01\n",
+        "stdout": "E01 1\nM01 3\nT01 3\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "title": "Intelligent Shopping Cart Part 2 — output-to-code (en)",
+  "subtitle": "10 questions",
+  "instructions": "Choose one option.",
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "otc-01",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\np = Product(\"M01\",\"Milk\",30)\n\nExpected output:\nMilk",
+      "options": [
+        "print(p.name)",
+        "print(p.price)",
+        "print(p.code)",
+        "print(p.details())"
+      ],
+      "answer": "print(p.name)",
+      "explanation": "name stores the product name."
+    },
+    {
+      "id": "otc-02",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\np = Product(\"M01\",\"Milk\",30)\n\nExpected output:\nMilk Rs 30",
+      "options": [
+        "print(p.details())",
+        "print(p.name)",
+        "print(p.code)",
+        "print(p.price)"
+      ],
+      "answer": "print(p.details())",
+      "explanation": "Call the details method."
+    },
+    {
+      "id": "otc-03",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass CartItem:\n    def __init__(self, product, quantity):\n        self.product, self.quantity = product, quantity\n    def amount(self):\n        return self.product.price * self.quantity\nitem = CartItem(Product(\"M01\",\"Milk\",30),2)\n\nExpected output:\n60",
+      "options": [
+        "print(item.amount())",
+        "print(item.quantity)",
+        "print(item.product.price)",
+        "print(item.product.name)"
+      ],
+      "answer": "print(item.amount())",
+      "explanation": "amount multiplies price and quantity."
+    },
+    {
+      "id": "otc-04",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nproducts = {\"M01\": Product(\"M01\",\"Milk\",30)}\n\nExpected output:\n30",
+      "options": [
+        "print(products[\"M01\"].price)",
+        "print(products[\"M01\"].name)",
+        "print(len(products))",
+        "print(products[\"M01\"].code)"
+      ],
+      "answer": "print(products[\"M01\"].price)",
+      "explanation": "Lookup returns the object, then access price."
+    },
+    {
+      "id": "otc-05",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass Catalogue:\n    def __init__(self):\n        self.products = {}\n    def add(self, p):\n        if p.code in self.products:\n            return False\n        self.products[p.code] = p\n        return True\n    def find(self, code):\n        return self.products.get(code)\ncat = Catalogue()\ncat.add(Product(\"M01\",\"Milk\",30))\n\nExpected output:\nNone",
+      "options": [
+        "print(cat.find(\"X99\"))",
+        "print(cat.find(\"M01\").name)",
+        "print(len(cat.products))",
+        "print(cat.add(Product(\"M01\",\"Milk\",30)))"
+      ],
+      "answer": "print(cat.find(\"X99\"))",
+      "explanation": "find uses get and returns None if missing."
+    },
+    {
+      "id": "otc-06",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Cart:\n    def __init__(self):\n        self.items = {}\n    def add(self, code, quantity):\n        self.items[code] = self.items.get(code, 0) + quantity\na = Cart()\na.add(\"M01\",2)\n\nExpected output:\n3",
+      "options": [
+        "a.add(\"M01\",1); print(a.items[\"M01\"])",
+        "print(a.items[\"M01\"])",
+        "a.add(\"M01\",3); print(a.items[\"M01\"])",
+        "print(len(a.items))"
+      ],
+      "answer": "a.add(\"M01\",1); print(a.items[\"M01\"])",
+      "explanation": "Add increments rather than replaces."
+    },
+    {
+      "id": "otc-07",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass CartItem:\n    def __init__(self, product, quantity):\n        self.product, self.quantity = product, quantity\n    def amount(self):\n        return self.product.price * self.quantity\np = Product(\"M01\",\"Milk\",30)\na = CartItem(p,2)\nb = CartItem(p,5)\n\nExpected output:\n210",
+      "options": [
+        "print(a.amount() + b.amount())",
+        "print(a.quantity + b.quantity)",
+        "print(a.amount())",
+        "print(b.amount())"
+      ],
+      "answer": "print(a.amount() + b.amount())",
+      "explanation": "Sum both line amounts."
+    },
+    {
+      "id": "otc-08",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Cart:\n    def __init__(self):\n        self.items = {}\n    def add(self, code, quantity):\n        self.items[code] = self.items.get(code, 0) + quantity\na = Cart()\nb = Cart()\na.add(\"M01\",2)\n\nExpected output:\n0",
+      "options": [
+        "print(len(b.items))",
+        "print(len(a.items))",
+        "print(a.items[\"M01\"])",
+        "print(sum(a.items.values()))"
+      ],
+      "answer": "print(len(b.items))",
+      "explanation": "The second cart is independent and empty."
+    },
+    {
+      "id": "otc-09",
+      "question": "Which line completes the program to produce this output?",
+      "output": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\np = Product(\"M01\",\"Milk\",30)\n\nExpected output:\n25",
+      "options": [
+        "p.price = 25; print(p.price)",
+        "print(p.price)",
+        "print(5)",
+        "print(p.name)"
+      ],
+      "answer": "p.price = 25; print(p.price)",
+      "explanation": "Changing an instance attribute assigns a new value."
+    },
+    {
+      "id": "otc-10",
+      "question": "Which line completes the program to produce this output?",
+      "output": "counts = {\"T01\": 2, \"E01\": 1}\n\nExpected output:\n2",
+      "options": [
+        "print(counts[\"T01\"])",
+        "print(counts[\"E01\"])",
+        "print(sum(counts.values()))",
+        "print(counts.get(\"Z99\",0))"
+      ],
+      "answer": "print(counts[\"T01\"])",
+      "explanation": "T01 has two matches."
+    }
+  ]
+}

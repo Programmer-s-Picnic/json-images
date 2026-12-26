@@ -1,0 +1,145 @@
+{
+  "title": "Intelligent Shopping Cart Part 2 — code-to-output (en)",
+  "subtitle": "10 questions",
+  "instructions": "Choose one option.",
+  "settings": {
+    "questionsPerAttempt": 10,
+    "durationMinutes": 10,
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "allowUntimed": true,
+    "showReview": true
+  },
+  "questions": [
+    {
+      "id": "cto-01",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nmilk = Product(\"M01\",\"Milk\",30)\nprint(milk.name, milk.price)",
+      "options": [
+        "Milk 30",
+        "M01 30",
+        "Milk M01",
+        "30 Milk"
+      ],
+      "answer": "Milk 30",
+      "explanation": "Dot notation retrieves the named attributes."
+    },
+    {
+      "id": "cto-02",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nmilk = Product(\"M01\",\"Milk\",30)\nbread = Product(\"B01\",\"Bread\",40)\nprint(milk.price, bread.price)",
+      "options": [
+        "30 40",
+        "40 40",
+        "30 30",
+        "40 30"
+      ],
+      "answer": "30 40",
+      "explanation": "Each instance has its own price."
+    },
+    {
+      "id": "cto-03",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\np = Product(\"B01\",\"Bread\",40)\nprint(p.details())",
+      "options": [
+        "Bread Rs 40",
+        "B01 Rs 40",
+        "Bread 40",
+        "40 Bread"
+      ],
+      "answer": "Bread Rs 40",
+      "explanation": "details returns a formatted string."
+    },
+    {
+      "id": "cto-04",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass CartItem:\n    def __init__(self, product, quantity):\n        self.product, self.quantity = product, quantity\n    def amount(self):\n        return self.product.price * self.quantity\np = Product(\"M01\",\"Milk\",30)\na = CartItem(p,2)\nb = CartItem(p,5)\nprint(a.amount(), b.amount())",
+      "options": [
+        "60 150",
+        "30 30",
+        "150 150",
+        "2 5"
+      ],
+      "answer": "60 150",
+      "explanation": "The product is shared but quantities are separate."
+    },
+    {
+      "id": "cto-05",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nproducts = [Product(\"M01\",\"Milk\",30), Product(\"B01\",\"Bread\",40)]\nprint(products[1].name)",
+      "options": [
+        "Bread",
+        "Milk",
+        "B01",
+        "40"
+      ],
+      "answer": "Bread",
+      "explanation": "List index one selects the second object."
+    },
+    {
+      "id": "cto-06",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass Catalogue:\n    def __init__(self):\n        self.products = {}\n    def add(self, p):\n        if p.code in self.products:\n            return False\n        self.products[p.code] = p\n        return True\n    def find(self, code):\n        return self.products.get(code)\ncat = Catalogue()\ncat.add(Product(\"M01\",\"Milk\",30))\nprint(cat.find(\"X99\"))",
+      "options": [
+        "None",
+        "0",
+        "X99",
+        "False"
+      ],
+      "answer": "None",
+      "explanation": "get returns None for a missing key by default."
+    },
+    {
+      "id": "cto-07",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass Catalogue:\n    def __init__(self):\n        self.products = {}\n    def add(self, p):\n        if p.code in self.products:\n            return False\n        self.products[p.code] = p\n        return True\n    def find(self, code):\n        return self.products.get(code)\ncat = Catalogue()\nprint(cat.add(Product(\"M01\",\"Milk\",30)))\nprint(cat.add(Product(\"M01\",\"Milk\",35)))",
+      "options": [
+        "True\nFalse",
+        "True\nTrue",
+        "False\nTrue",
+        "False\nFalse"
+      ],
+      "answer": "True\nFalse",
+      "explanation": "Duplicate codes are rejected."
+    },
+    {
+      "id": "cto-08",
+      "question": "What is the exact output?",
+      "code": "class Cart:\n    def __init__(self):\n        self.items = {}\n    def add(self, code, quantity):\n        self.items[code] = self.items.get(code, 0) + quantity\na = Cart()\nb = Cart()\na.add(\"M01\",2)\nb.add(\"M01\",5)\nprint(a.items[\"M01\"], b.items[\"M01\"])",
+      "options": [
+        "2 5",
+        "5 5",
+        "7 7",
+        "5 2"
+      ],
+      "answer": "2 5",
+      "explanation": "Each cart initializes a different dictionary."
+    },
+    {
+      "id": "cto-09",
+      "question": "What is the exact output?",
+      "code": "class Product:\n    def __init__(self, code, name, price):\n        self.code, self.name, self.price = code, name, price\n    def details(self):\n        return self.name + \" Rs \" + str(self.price)\nclass CartItem:\n    def __init__(self, product, quantity):\n        self.product, self.quantity = product, quantity\n    def amount(self):\n        return self.product.price * self.quantity\np = Product(\"M01\",\"Milk\",30)\na = CartItem(p,2)\na.quantity = 3\nprint(a.amount())",
+      "options": [
+        "90",
+        "60",
+        "30",
+        "3"
+      ],
+      "answer": "90",
+      "explanation": "amount uses the current quantity."
+    },
+    {
+      "id": "cto-10",
+      "question": "What is the exact output?",
+      "code": "past = [(\"M01\",\"T01\"),(\"M01\",\"T01\"),(\"B01\",\"T01\")]\ncount = 0\nfor basket in past:\n    if \"M01\" in basket and \"T01\" in basket:\n        count += 1\nprint(count)",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": "2",
+      "explanation": "Two baskets contain both codes."
+    }
+  ]
+}
